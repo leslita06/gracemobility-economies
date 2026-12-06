@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>gracemobility. · Combien économisez-vous en passant à l'électrique ?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2300B386'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=20261206d">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><img src="assets/logo.png" alt="gracemobility. Côte d'Ivoire" width="220" height="20"></a>
+    <nav class="top-nav">
+      <a href="#resultats">Résultats</a>
+      <a href="#graphiques">Graphiques</a>
+      <a href="#sources">Sources</a>
+      <button class="btn btn-green" data-essai type="button">Réserver un essai</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="dot"></i>Wuling Bingo Plus · 100 % électrique</span>
+      <h1>Combien économisez-vous en passant à l'électrique&nbsp;?</h1>
+      <p class="lead">Renseignez votre usage : le calcul compare, mois par mois, ce que vous coûte votre voiture à essence et ce que vous coûterait une Bingo Plus, puis le met en regard de la mensualité.</p>
+      <div class="cases" role="tablist" aria-label="Situations pré-remplies">
+        <button class="case" data-cas="kouadio" type="button"><b>M. Kouadio</b><span>Chauffeur VTC · Yopougon · 200 km/j, 6 j/7</span></button>
+        <button class="case" data-cas="lagune" type="button"><b>Lagune Express Livraison</b><span>Flotte · Marcory · 8 véhicules</span></button>
+        <button class="case" data-cas="perso" type="button"><b>Votre situation</b><span>Partez de zéro et ajustez</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap calc">
+    <aside class="panel" id="saisie" aria-label="Vos données">
+      <div class="panel-h"><h2>Votre usage</h2><button class="link" id="reset" type="button">Réinitialiser</button></div>
+
+      <div class="field">
+        <label>Profil</label>
+        <div class="seg" id="profil">
+          <button data-v="vtc" type="button">VTC</button>
+          <button data-v="particulier" type="button">Particulier</button>
+          <button data-v="flotte" type="button">Flotte entreprise</button>
+        </div>
+      </div>
+
+      <div class="field row2">
+        <div><label for="nb">Nombre de véhicules</label><input id="nb" type="number" min="1" max="500" step="1" inputmode="numeric"></div>
+        <div><label for="jours">Jours roulés par mois</label><input id="jours" type="number" min="1" max="31" step="1" inputmode="numeric"></div>
+      </div>
+
+      <div class="field">
+        <div class="lab-line"><label for="km">Kilomètres par jour</label><output id="kmOut"></output></div>
+        <input id="km" type="range" min="10" max="400" step="5">
+      </div>
+
+      <div class="sep"></div>
+      <h3>Aujourd'hui, à l'essence</h3>
+      <div class="field">
+        <label>Carburant</label>
+        <div class="seg" id="carbu">
+          <button data-v="super" type="button">Super sans plomb</button>
+          <button data-v="gasoil" type="button">Gasoil</button>
+        </div>
+      </div>
+      <div class="field row2">
+        <div><label for="litre">Prix du litre <small>FCFA</small></label><input id="litre" type="number" min="100" max="3000" step="5" inputmode="numeric"></div>
+        <div><label for="conso">Consommation <small>L/100 km</small></label><input id="conso" type="number" min="2" max="25" step="0.1" inputmode="decimal"></div>
+      </div>
+      <p class="hint" id="litreHint"></p>
+
+      <div class="sep"></div>
+      <h3>Demain, en Bingo Plus</h3>
+      <div class="field">
+        <label>Recharge</label>
+        <div class="seg" id="recharge">
+          <button data-v="domicile" type="button">Domicile ou dépôt</button>
+          <button data-v="borne" type="button">Borne publique</button>
+        </div>
+      </div>
+      <div class="field row2">
+        <div><label for="kwh">Tarif électricité <small>FCFA/kWh</small></label><input id="kwh" type="number" min="10" max="1000" step="0.01" inputmode="decimal"></div>
+        <div><label for="consoE">Consommation <small>kWh/100 km</small></label><input id="consoE" type="number" min="5" max="30" step="0.5" inputmode="decimal"></div>
+      </div>
+      <p class="hint" id="kwhHint"></p>
+
+      <details class="adv">
+        <summary>Entretien et financement</summary>
+        <div class="field row2">
+          <div><label for="entE">Entretien essence <small>FCFA/km</small></label><input id="entE" type="number" min="0" max="100" step="0.5"></div>
+          <div><label for="entV">Entretien électrique <small>FCFA/km</small></label><input id="entV" type="number" min="0" max="100" step="0.5"></div>
+        </div>
+        <div class="field row2">
+          <div><label for="prix">Prix du véhicule <small>FCFA TTC</small></label><input id="prix" type="number" min="1000000" step="100000"></div>
+          <div><label for="apport">Apport <small>%</small></label><input id="apport" type="number" min="0" max="90" step="1"></div>
+        </div>
+        <div class="field row2">
+          <div><label for="duree">Durée <small>mois</small></label><input id="duree" type="number" min="6" max="84" step="6"></div>
+          <div><label for="taux">Taux <small>%/an</small></label><input id="taux" type="number" min="0" max="30" step="0.1"></div>
+        </div>
+      </details>
+    </aside>
+
+    <div class="results" id="resultats">
+      <div class="who" id="who"></div>
+      <div class="kpis">
+        <div class="kpi kpi-main">
+          <span class="kpi-h">Économie par mois</span>
+          <span class="kpi-v" id="kMois"></span>
+          <span class="kpi-s" id="kMoisS"></span>
+        </div>
+        <div class="kpi"><span class="kpi-h">Économie par an</span><span class="kpi-v" id="kAn"></span><span class="kpi-s" id="kAnS"></span></div>
+        <div class="kpi"><span class="kpi-h">Sur 36 mois</span><span class="kpi-v" id="k36"></span><span class="kpi-s">durée du financement</span></div>
+        <div class="kpi"><span class="kpi-h">Mensualité couverte</span><span class="kpi-v" id="kCouv"></span><span class="kpi-s" id="kCouvS"></span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>Le mois, poste par poste <span class="cmp-unit muted-s">en FCFA</span></h2><span class="tag" id="tagMois"></span></div>
+        <div class="tbl-wrap">
+          <table class="cmp">
+            <thead><tr><th></th><th>Essence</th><th>Bingo Plus</th><th>Écart</th></tr></thead>
+            <tbody id="tCmp"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mens">
+        <div class="mens-txt">
+          <span class="kpi-h">Face à la mensualité</span>
+          <p id="mensPhrase"></p>
+          <div class="bar"><div class="bar-fill" id="mensBar"></div><div class="bar-mark" id="mensMark"></div></div>
+          <div class="bar-leg"><span><i class="sw sw-g"></i>Économie mensuelle</span><span><i class="sw sw-k"></i>Mensualité</span></div>
+        </div>
+        <div class="mens-num">
+          <div><span>Mensualité</span><b id="mMens"></b></div>
+          <div><span>Économie</span><b id="mEco" class="g"></b></div>
+          <div class="tot"><span id="mResteL">Reste à financer</span><b id="mReste"></b></div>
+        </div>
+      </div>
+
+      <div id="graphiques" class="charts">
+        <div class="card chart">
+          <div class="card-h"><h2>Coût mensuel comparé</h2><span class="tag">énergie + entretien</span></div>
+          <div class="cv"><canvas id="c1"></canvas></div>
+        </div>
+        <div class="card chart">
+          <div class="card-h"><h2>Dépenses cumulées, 36 mois</h2><span class="tag">hors mensualité</span></div>
+          <div class="cv"><canvas id="c2"></canvas></div>
+        </div>
+        <div class="card chart">
+          <div class="card-h"><h2>Économie selon les km par jour</h2><span class="tag">par véhicule</span></div>
+          <div class="cv"><canvas id="c3"></canvas></div>
+          <p class="note" id="c3n"></p>
+        </div>
+        <div class="card chart">
+          <div class="card-h"><h2>Économie selon le prix du litre</h2><span class="tag">par véhicule</span></div>
+          <div class="cv"><canvas id="c4"></canvas></div>
+          <p class="note" id="c4n"></p>
+        </div>
+        <div class="card chart wide">
+          <div class="card-h"><h2>Où part l'argent sur 36 mois</h2><span class="tag">tous véhicules</span></div>
+          <div class="cv cv-s"><canvas id="c5"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="sources">
+    <div class="card src">
+      <div class="card-h"><h2>D'où viennent les chiffres</h2><span class="tag">référence au 6 décembre 2026</span></div>
+      <div class="src-grid">
+        <div class="src-i"><span class="st st-o">Officiel</span><b>Carburant : Super 905 FCFA/L, Gasoil 725 FCFA/L</b><p>Prix maximaux à la pompe fixés par la Direction générale des Hydrocarbures, décision n° 3049 du 30 novembre 2026, applicables du 1<sup>er</sup> au 31 décembre 2026 sur tout le territoire (relayés par la presse, dont <a href="https://www.linfodrome.com/economie/128240-prix-du-carburant-cote-d-ivoire-en-decembre-le-gasoil-a-725-f-le-super-sp-a-905-f" target="_blank" rel="noopener">L'Infodrome</a>, 1<sup>er</sup> décembre 2026).</p></div>
+        <div class="src-i"><span class="st st-o">Officiel</span><b>Électricité : 86,92 et 123,23 FCFA/kWh TTC</b><p>Grille basse tension de la <a href="https://www.cie.ci/particuliers/tarifs-electricite" target="_blank" rel="noopener">CIE</a>, consultée le 6 décembre 2026 : tarif domestique général 5 A/10 A, 1<sup>re</sup> tranche (86,92) pour la recharge à domicile ; tarif professionnel général, 1<sup>re</sup> tranche (123,23) pour la recharge au dépôt d'une flotte. Prime fixe et redevances par kWh (environ 3,5 FCFA) non incluses.</p></div>
+        <div class="src-i"><span class="st st-h">Hypothèse</span><b>Borne publique : 250 FCFA/kWh</b><p>Aucun tarif public de référence pour la recharge sur borne à Abidjan à cette date. Valeur à remplacer par le prix pratiqué par l'exploitant.</p></div>
+        <div class="src-i"><span class="st st-h">Hypothèse</span><b>Bingo Plus : 14 kWh/100 km</b><p>Batterie de 37,9 kWh annoncée pour 401 km en cycle chinois CLTC, soit environ 9,5 kWh/100 km. Nous retenons 14 kWh/100 km au compteur pour tenir compte des pertes à la recharge, de la climatisation et de la circulation à Abidjan.</p></div>
+        <div class="src-i"><span class="st st-h">Hypothèse</span><b>Entretien : 9 contre 3 FCFA/km</b><p>Essence : vidanges, filtres, bougies, embrayage, freins. Électrique : pneus, freins, filtre d'habitacle, sans vidange. Ordres de grandeur à ajuster avec l'atelier.</p></div>
+        <div class="src-i"><span class="st st-h">Hypothèse</span><b>Mensualité : environ 395 900 FCFA</b><p>Prix indicatif 14 900 000 FCFA TTC, apport de 20 %, 36 mois à 12 % par an. Conditions définitives à établir avec le financeur.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-in">
+      <div>
+        <h2>Le calcul, c'est bien. Le volant, c'est mieux.</h2>
+        <p>Essayez la Bingo Plus au showroom de Cocody ENA, sur votre trajet habituel.</p>
+      </div>
+      <button class="btn btn-green btn-l" data-essai type="button">Réserver un essai</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/logo.png" alt="gracemobility." width="176" height="16">
+    <span>Données d'exemple · Montants en FCFA, arrondis à la centaine</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-x" data-close type="button" aria-label="Fermer">×</button>
+    <div id="mForm">
+      <span class="eyebrow"><i class="dot"></i>Essai Bingo Plus</span>
+      <h2 id="mTitle">Réserver un essai</h2>
+      <p class="muted">Showroom de Cocody ENA · 45 minutes environ</p>
+      <div class="field"><label for="eNom">Nom</label><input id="eNom" type="text" autocomplete="name"></div>
+      <div class="field"><label for="eTel">Téléphone</label><input id="eTel" type="tel" placeholder="07 .. .. .. .." autocomplete="tel"></div>
+      <div class="field"><label for="eCreneau">Créneau</label><select id="eCreneau"></select></div>
+      <div class="recap" id="eRecap"></div>
+      <button class="btn btn-green btn-full" id="eOk" type="button">Préparer ma demande</button>
+    </div>
+    <div id="mDone" hidden>
+      <div class="ok-ic">✓</div>
+      <h2>Votre demande est prête</h2>
+      <p id="eDone"></p>
+      <button class="btn btn-dark btn-full" data-close type="button">Revenir au calcul</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/app.js?v=20261206d"></script>
+</body>
+</html>
